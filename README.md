@@ -7,6 +7,15 @@ A two-wheel self-balancing robot built on STM32F103C8T6, with cascaded PID contr
 
 ---
 
+## 演示 / Demo
+
+<video src="https://github.com/troywjz/STM32_MDK-ARM_Balanced_Vehicle/raw/main/video.mp4" controls muted loop playsinline width="480"></video>
+
+若上方播放器未显示，直接打开 [video.mp4](video.mp4) 。
+If the player above does not render, open [video.mp4](video.mp4) directly.
+
+---
+
 ## 中文
 
 ### 简介
