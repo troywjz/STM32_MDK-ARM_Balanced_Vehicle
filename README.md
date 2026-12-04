@@ -36,11 +36,12 @@ If the animation does not load, open the original clip [video.mp4](video.mp4) (7
 |---|---|
 | 主控 | STM32F103C8T6（72MHz，LQFP48） |
 | 姿态传感器 | MPU6050（软件 I2C） |
-| 电机驱动 | L298N / TB6612 双路 H 桥 |
+| 电机驱动 | TB6612FNG 双路 H 桥 |
 | 电机 | 带霍尔编码器的直流减速电机 ×2 |
 | 测距 | HC-SR04 超声波 |
 | 显示 | 0.96" OLED（SSD1306，硬件 I2C1） |
-| 通信 | HC-05 / HC-06 蓝牙串口模块 |
+| 通信 | HC-06 蓝牙串口模块 |
+| 电源 | XT30 输入，MP1584 降压模块 12V → 5V |
 
 ### 引脚分配
 
@@ -62,6 +63,14 @@ If the animation does not load, open the original clip [video.mp4](video.mp4) (7
 | PB14 / PB15 | GPIO 输出 | 右电机方向 |
 
 > 电机 PWM 定时器 TIM1 的计数周期为 7199，因此占空比取值范围是 −7200 ~ +7200。
+
+### 原理图
+
+![电路原理图](SCH_Schematic1_1-P1.png)
+
+嘉立创 EDA 绘制的 A4 单页原理图。电源经 XT30 接口（CN3）与 SS-12D10 拨动开关（SW1）进入，由 MP1584 模块（U1）将 12V 降到 5V 供各模块使用。
+
+MCU 与各外设的网络标号与上表一致。两处细节：MPU6050（P1）只用 SCL / SDA / INT 三根线，`XDA` / `XCL` / `FSYNC` 悬空；TB6612 的 A 通道（PWMA / AIN1 / AIN2）接左轮，B 通道（PWMB / BIN1 / BIN2）接右轮。
 
 ### 控制流程
 
@@ -153,7 +162,7 @@ The robot reads attitude angles from the MPU6050's DMP and wheel speed from two 
 
 ### Hardware
 
-STM32F103C8T6 (72MHz) · MPU6050 · L298N / TB6612 dual H-bridge · 2× geared DC motor with Hall encoders · HC-SR04 · SSD1306 OLED · HC-05/HC-06 Bluetooth module.
+STM32F103C8T6 (72MHz) · MPU6050 · TB6612FNG dual H-bridge · 2× geared DC motor with Hall encoders · HC-SR04 · SSD1306 OLED · HC-06 Bluetooth module. Power comes from an XT30 connector through an MP1584 buck module (12V → 5V).
 
 ### Pinout
 
@@ -175,6 +184,14 @@ STM32F103C8T6 (72MHz) · MPU6050 · L298N / TB6612 dual H-bridge · 2× geared D
 | PB14 / PB15 | GPIO output | Right motor direction |
 
 PWM range is −7200 to +7200 (TIM1 period = 7199).
+
+### Schematic
+
+![Schematic](SCH_Schematic1_1-P1.png)
+
+Single A4 sheet drawn in LCEDA (JLC EDA). Power enters through an XT30 connector (CN3) and an SS-12D10 slide switch (SW1), then an MP1584 module (U1) drops 12V to 5V for the peripherals.
+
+Net labels match the pinout table above. Two details worth noting: the MPU6050 (P1) uses only SCL, SDA and INT — `XDA`, `XCL` and `FSYNC` are left unconnected; on the TB6612, channel A (PWMA / AIN1 / AIN2) drives the left wheel and channel B (PWMB / BIN1 / BIN2) the right one.
 
 ### Control loop
 
