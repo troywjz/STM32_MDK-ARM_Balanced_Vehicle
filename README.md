@@ -66,7 +66,7 @@ If the animation does not load, open the original clip [video.mp4](video.mp4) (7
 
 ### 原理图
 
-![电路原理图](SCH_Schematic1_1-P1.png)
+![电路原理图](docs/schematic.png)
 
 嘉立创 EDA 绘制的 A4 单页原理图。电源经 XT30 接口（CN3）与 SS-12D10 拨动开关（SW1）进入，由 MP1584 模块（U1）将 12V 降到 5V 供各模块使用。
 
@@ -135,7 +135,10 @@ Core/Src/sr04.c  超声波测距 + 外部中断回调总入口
 Core/Src/oled.c  OLED 驱动
 MyCode/          MPU6050 驱动（含 InvenSense DMP 库）
 MDK-ARM/         Keil 工程
+docs/            原理图等文档素材
 STM32_MDK-ARM.ioc  CubeMX 工程文件
+demo.gif         演示动图（README 内嵌）
+video.mp4        演示视频原始片段
 ```
 
 ### 许可证
@@ -187,7 +190,7 @@ PWM range is −7200 to +7200 (TIM1 period = 7199).
 
 ### Schematic
 
-![Schematic](SCH_Schematic1_1-P1.png)
+![Schematic](docs/schematic.png)
 
 Single A4 sheet drawn in LCEDA (JLC EDA). Power enters through an XT30 connector (CN3) and an SS-12D10 slide switch (SW1), then an MP1584 module (U1) drops 12V to 5V for the peripherals.
 
